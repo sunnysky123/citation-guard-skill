@@ -1,0 +1,16 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Local outputs (reports may contain private research notes)
+outputs/
+tmp/
+*.local.md
+
+# Python (optional helper scripts)
+__pycache__/
+.venv/
+*.pyc

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this workflow in your research, please cite it."
+title: "Citation Guard: A Skill for Literature Retrieval and Citation Verification"
+type: software
+authors:
+  - name: "sunnysky"
+version: 1.0.0
+date-released: 2026-12-17
+license: MIT
+repository-code: "https://github.com/sunnysky123/citation-guard-skill"
+abstract: >-
+  A layered, multi-source workflow for verifying scholarly citations and
+  preventing AI-fabricated references, with evidence coordinates and an
+  explicit do-not-cite list.
+keywords:
+  - citation verification
+  - research integrity
+  - AI hallucination
+  - literature review
+  - agent skill

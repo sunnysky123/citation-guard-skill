@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate CITATION.cff
+        run: |
+          pipx install cffconvert
+          cffconvert --validate --infile CITATION.cff || {
+            echo "::error::CITATION.cff 校验失败，请对照 https://github.com/citation-file-format/cffconvert 修复"
+            exit 1
+          }
+
+      - name: Check Markdown links
+        run: node scripts/check-links.mjs .
+
+      - name: Smoke-test verify-references.mjs
+        run: |
+          cat > /tmp/refs.txt <<'EOF'
+          # 测试输入（占位条目，非真实文献）
+          Placeholder A. A placeholder reference for smoke testing. Example Journal. 2026. doi:10.48550/arXiv.0000.0000
+          Placeholder B. Another placeholder reference without a DOI. Example Journal. 2026.
+          EOF
+          node scripts/verify-references.mjs /tmp/refs.txt --out /tmp/report.csv --delay 0.2
+          node --input-type=module - <<'JS'
+          import { readFile } from "node:fs/promises";
+          const text = await readFile("/tmp/report.csv", "utf-8");
+          const rows = text.trim().split(/\r?\n/);
+          if (rows.length !== 3) throw new Error(`expected 3 lines (header + 2 rows), got ${rows.length}`);
+          if (!rows.every((r) => r.includes(","))) throw new Error("CSV rows malformed");
+          console.log("smoke test passed:", rows.length - 1, "rows");
+          JS

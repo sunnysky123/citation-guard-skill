@@ -11,8 +11,15 @@
 | 出版状态终审 | 出版商官网 / 期刊官网 | 在线首发年 vs 正式卷期年、更正与撤稿声明、最终修订版 |
 | 中文文献 | 知网、万方、维普 | 以「第一作者 + 标题关键词」组合，三库交叉 |
 | 引用语境 | Smart Citations / Reference Checks 类工具 | 看后续引用是支持、对比 / 反驳还是提及；可上传文档批量检查，注意可能收录掠夺性期刊 |
-| 撤稿 | Retraction Watch、期刊更正页 | 模型对撤稿状态判断不可靠，以数据库记录为准 |
-| 自动化辅助 | Crossref 交叉比对脚本、CheckIfExist、bibCheck | 提高查核效率，但都不构成 100% 保证 |
+| 撤稿 | Retraction Watch（数据已并入 Crossref 生态）、期刊更正页 | 模型对撤稿状态判断不可靠，以数据库记录为准 |
+| 中文文献（免费补充） | 国家哲学社会科学文献中心（ncpssd.cn） | 免费检索，覆盖部分中文社科期刊；知网 / 万方 / 维普无权限时的补充源，无结果不判不存在 |
+| 自动化辅助 | 本仓库 `scripts/verify-references.mjs`（DOI 内容协商 + Crossref）、Crossref 交叉比对脚本、CheckIfExist、bibCheck | 提高查核效率，但都不构成 100% 保证 |
+
+## 脚本友好的核验方法（API / 内容协商）
+
+- **DOI 内容协商**：向 `https://doi.org/<DOI>` 发请求并带 `Accept: application/vnd.citationstyles.csl+json`，返回标准 CSL JSON 题录——这是机器核验 DOI 是否注册、指向哪篇文章的最直接方式（本仓库 `scripts/verify-references.mjs` 即基于此）。
+- **Crossref REST API**：`https://api.crossref.org/works/<DOI>` 取注册记录；`query.bibliographic` 做标题检索。建议在 User-Agent 中留联系方式进入 polite pool。
+- **Crossref 撤稿数据**：Retraction Watch 数据库已并入 Crossref 生态，撤稿记录可通过 Crossref 的关系类型（如 retraction / update-to 链）与专门数据集查询；仍建议同时查期刊官网撤稿声明。
 
 ## 已知覆盖盲区
 

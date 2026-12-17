@@ -16,7 +16,7 @@
 - 不要新增「让 AI 自查自证」「凭模型记忆补题录」之类的捷径。
 - 任何规则改动，都要说明它影响八步工作流里的哪一步、以及哪条自检项。
 
-## 提交流程
+- 提交流程
 
 ```bash
 git checkout -b feat/your-topic
@@ -26,7 +26,8 @@ git commit -m "docs: add XXX hallucination pattern"
 
 - PR 描述里请写清：问题、改动、受影响的关卡、是否新增/修改自检项。
 - 若改动 `SKILL.md` 的六条铁律或置信度分级，请同步更新 `docs/verification-rules.md` 与 `CHANGELOG.md`。
-- 提交前对照 `docs/hallucination-cases.md` 的六类反例做一次回归：它们必须仍然进不了「可用清单」。
+- 提交前对照 `docs/hallucination-cases.md` 的十类反例做一次回归：案例 1~5、7~9 仍进不了「可用清单」，案例 6 不被误杀，案例 10 拒绝自查自证。
+- 改动文档后可本地跑 `node scripts/check-links.mjs .` 检查相对链接；CI 也会自动执行。
 
 ## 行为准则
 

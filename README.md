@@ -54,6 +54,23 @@
 2. 把 `docs/`、`templates/` 一起放在同级目录，供 Skill 按需加载；
 3. 输入任意内容并说明核验等级。
 
+常见 Agent 的放置位置（任选其一）：
+
+| Agent | 位置 |
+|---|---|
+| Claude Code | `.claude/skills/citation-guard/SKILL.md`（项目级）或 `~/.claude/skills/`（全局） |
+| GitHub Copilot | 仓库根目录 `.github/` 下的 instructions 文件引用 `SKILL.md`，或粘贴为自定义指令 |
+| Cursor | `.cursor/rules/` 下新建规则文件引用 `SKILL.md` |
+| 通用 | 直接把 `SKILL.md` 全文作为 system prompt |
+
+批量预筛（可选，零依赖，仅需 Node.js ≥ 18）：
+
+```bash
+node scripts/verify-references.mjs refs.txt --out report.csv
+```
+
+脚本只做 L1/L2 机械预筛（DOI 内容协商 + Crossref），L3 语义与 L4 出版状态仍需按流程人工核验；C 级结果不得据此判定「文献不存在」。详见 `scripts/verify-references.mjs` 文件头说明。
+
 ```
 请按标准等级核验这段论断：
 「X 蛋白通过 Y 通路抑制 Z 的磷酸化」
@@ -88,7 +105,7 @@ Step 7 交叉矩阵        多库一致性 + 冲突取舍 + A/B/C/D 置信度
 Step 8 输出报告        证据链、核验坐标、待人工确认清单、禁用清单
 ```
 
-完整规则见 [docs/workflow.md](docs/workflow.md) 与 [docs/verification-rules.md](docs/verification-rules.md)。
+完整规则见 [docs/workflow.md](docs/workflow.md) 与 [docs/verification-rules.md](docs/verification-rules.md)；分学科检索式见 [docs/search-templates.md](docs/search-templates.md)。
 
 ---
 
@@ -126,9 +143,9 @@ Step 8 输出报告        证据链、核验坐标、待人工确认清单、�
 
 ## 红队验收
 
-[docs/hallucination-cases.md](docs/hallucination-cases.md) 给出 6 类必须拦住的反例：完全编造、元数据错位、DOI 张冠李戴、曲解原意、已撤稿当作核心证据、无 DOI 的真实老文献被误判。
+[docs/hallucination-cases.md](docs/hallucination-cases.md) 给出 10 类必须拦住的反例：完全编造、元数据错位、DOI 张冠李戴、曲解原意、已撤稿当作核心证据、无 DOI 的真实老文献被误判（反向护栏）、预印本冒充正式发表、掠夺性期刊、拼凑引用（Frankencitation）、AI 自查自证（流程反例）。
 
-回归标准：六类反例 **100% 不进入可用清单**，且报告能给出每条的拦截关卡与证据坐标。
+回归标准：案例 1~5、7~9 **100% 不进入可用清单**，案例 6 **不被误杀**，案例 10 **拒绝自查自证并改走独立检索**，且报告能给出每条的拦截关卡与证据坐标。
 
 ---
 
@@ -144,10 +161,12 @@ Step 8 输出报告        证据链、核验坐标、待人工确认清单、�
 
 ## 路线图
 
-- [ ] 分学科检索式模板（医学 / 社科 / 工科 / 中文社科）
-- [ ] 批量 DOI 与元数据比对的辅助脚本（可选组件）
-- [ ] 与 Zotero / 参考文献管理软件的导出格式对接
+- [x] 分学科检索式模板（医学 / 社科 / 工科 / 中文社科）→ [docs/search-templates.md](docs/search-templates.md)
+- [x] 批量 DOI 与元数据比对的辅助脚本（可选组件）→ `scripts/verify-references.mjs`
+- [x] 与 Zotero / 参考文献管理软件的导出格式对接 → 报告模板的机器可读输出规范
+- [x] GitHub Actions：CITATION.cff 校验 + Markdown 链接检查 → `.github/workflows/ci.yml`
 - [ ] 更多语种的权威源覆盖说明
+- [ ] L3 语义核验的辅助方法（引用语境工具的接入说明）
 
 欢迎通过 Issue 或 PR 贡献你所在学科的常见幻觉模式与可用数据库，见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 

@@ -4,7 +4,7 @@ title: "Citation Guard: A Skill for Literature Retrieval and Citation Verificati
 type: software
 authors:
   - name: "sunnysky"
-version: 1.0.0
+version: 1.1.0
 date-released: 2026-12-17
 license: MIT
 repository-code: "https://github.com/sunnysky123/citation-guard-skill"

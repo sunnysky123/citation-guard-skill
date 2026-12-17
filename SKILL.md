@@ -1,7 +1,7 @@
 ---
 name: citation-guard
 description: 科研文献检索与交叉验真。当用户提交一个论断、一段摘要、一条或一批参考文献、或一个研究问题，要求找相关文献、核实引用真伪、检查参考文献列表、清理 AI 初稿引用、防止 AI 编造文献时使用。输出带证据链的核验报告，区分「已核实 / 基本确认 / 存疑 / 不可用」，给出可复现的检索式、证据坐标与待人工确认清单。适用于文献综述、投稿前自查、审稿核查。
-version: 1.0.0
+version: 1.1.0
 license: MIT
 ---
 
@@ -108,10 +108,12 @@ AI 引文错误有四层，逐层递进，必须全部设防：
 ## 6. 批量场景（50~100+ 条）
 
 分层筛查：
-1. 第一轮只查 DOI 解析与元数据匹配，能完全匹配的标「基本确认」
+1. 第一轮只查 DOI 解析与元数据匹配，能完全匹配的标「基本确认」（可用 `scripts/verify-references.mjs` 做机械预筛）
 2. 第二轮处理无 DOI / DOI 异常条目，进 Crossref、PubMed、Google Scholar
 3. 第三轮对仍查不到的，再核作者、期刊、年份、卷期、页码
 4. 第四轮只对「准备写进论文且承担核心论证」的条目做出版商官网与原文确认
+
+脚本预筛结果只覆盖 L1/L2；「未核实」不得据此判定文献不存在，L3/L4 仍需人工核验。
 
 ## 7. 局限
 
@@ -120,8 +122,10 @@ AI 引文错误有四层，逐层递进，必须全部设防：
 ## 8. 配套文件
 
 - `docs/workflow.md` —— 八步细节与失败出口
-- `docs/verification-rules.md` —— 四关判定、置信度、冲突取舍优先级
-- `docs/sources.md` —— 分学科权威源清单与覆盖盲区
-- `docs/hallucination-cases.md` —— 六类红队反例与验收标准
-- `templates/verification-report.md` —— 报告模板
+- `docs/verification-rules.md` —— 四关判定、置信度、冲突取舍优先级、期刊可信度与版本状态
+- `docs/sources.md` —— 分学科权威源清单、覆盖盲区、脚本友好核验方法
+- `docs/search-templates.md` —— 分学科检索式模板与失败重试链
+- `docs/hallucination-cases.md` —— 十类红队反例与验收标准
+- `templates/verification-report.md` —— 报告模板与机器可读输出规范
 - `examples/` —— 输入与报告示例（占位数据）
+- `scripts/verify-references.mjs` —— 批量 L1/L2 预筛脚本（可选，零依赖 Node.js；只做机械预筛，不替代人工核验）

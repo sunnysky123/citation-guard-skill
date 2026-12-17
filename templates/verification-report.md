@@ -73,4 +73,25 @@
 
 ---
 
+## 机器可读输出（可选，用于批量与文献管理软件对接）
+
+批量核验或需要导入 Zotero 等工具时，在报告之外输出一份 CSV，列定义如下（与 `scripts/verify-references.mjs` 的输出一致）：
+
+| 列 | 说明 |
+|---|---|
+| `grade` | A / B / C / D 置信度 |
+| `label` | 状态标签细项（`❌ 未核实·疑似虚构` 等） |
+| `raw_reference` | 原始输入条目 |
+| `doi` | 输入中的 DOI（若有） |
+| `matched_title` / `matched_authors` / `matched_year` / `matched_container` | 检索返回的原始记录字段 |
+| `evidence` | 证据链接（库记录 / DOI 落地页） |
+| `http_status` | 脚本核验时的 HTTP 状态（人工核验留空） |
+| `notes` | 待人工确认原因 / 覆盖盲区说明 |
+
+**与 Zotero 对接的推荐流程**：
+1. 把 CSV 中 A/B 级条目按「待查条目」导入 Zotero 单独 collection（不要直接进正式库）；
+2. 用 Zotero 的「通过标题检索」或 DOI 字段二次确认，补全元数据；
+3. 只有完成 L3 语义核验（读过原文）的条目才移入正式 collection；
+4. C/D 级条目**不导入**，保留在核验报告中作为留痕。
+
 **提示**：AI 可以帮你找线索，最终引用哪篇、怎么引，由研究者本人确认。
